@@ -1,0 +1,9 @@
+variant,mask,family,n_centres,pct_auditory,drop_median_pct,drop_max_pct,participants_positive_median_pct,largest_share_median_pct,kept_pct,fwe05_threshold,peak_over_threshold
+npc,none,ac_loudness,1759,82.945,0.224,0.901,52.0,46.542,15.463,331.971,4.076
+npc,none,emo_rated,30644,4.438,0.596,1.795,64.0,46.735,17.155,247.656,4.316
+npc,fdr0.05_k5,ac_loudness,1759,82.945,0.224,0.901,52.0,46.542,15.463,331.971,4.076
+npc,fdr0.05_k5,emo_rated,30297,4.499,0.593,1.742,64.0,46.704,17.14,247.462,4.319
+npcstd,none,ac_loudness,240,90.0,0.257,0.764,56.0,39.268,4.583,784.166,1.767
+npcstd,none,emo_rated,54,88.889,0.691,1.507,68.0,42.632,3.704,314.581,1.705
+npcstd,fdr0.05_k5,ac_loudness,240,90.0,0.257,0.764,56.0,39.268,4.583,784.166,1.767
+npcstd,fdr0.05_k5,emo_rated,54,88.889,0.691,1.507,68.0,42.632,3.704,314.461,1.706

@@ -1,0 +1,57 @@
+{
+  "seed": "TPOJ1",
+  "seed_tag": "repl",
+  "roi1_pattern": "hcp:TPOJ1_ROI",
+  "channel": "left",
+  "target_model": "pca2sphere",
+  "families": ["ac_loudness", "emo_rated"],
+  "radius": 1,
+  "padding": 1,
+  "cpus": 4,
+  "mask_rule": "fdr0.05@stat",
+
+  "workspace": "replication/workspace",
+  "output": "replication/out",
+
+  "full": {
+    "n_subjects": 25,
+    "n_npc_draws": 5000,
+    "calibration_subjects": 25,
+    "calibration_centers": 200
+  },
+  "quick": {
+    "n_subjects": 3,
+    "n_npc_draws": 250,
+    "calibration_subjects": 3,
+    "calibration_centers": 40
+  },
+
+  "inputs": {
+    "derivatives": "boss/data/derivatives",
+    "atlas": "boss/data/atlas",
+    "audio": "boss/data/stimuli/audio",
+    "stim_timing": "boss/data/stimuli/1D",
+    "start_end": "boss/data/stimuli/start_end.csv",
+    "dataset_info": "boss/data/dataset_info",
+    "web": "boss/data/web",
+    "raw_features": "boss/data/stimuli/features_raw",
+    "spm12": "external/spm12"
+  },
+
+  "reference": {
+    "results_root": "",
+    "results_pattern": "*__%s_fam2_WSCV_%s",
+    "features_dir": "",
+    "voxel_qc_dir": "",
+    "seed_series_dir": ""
+  },
+
+  "tolerances": {
+    "count_rel": 0.005,
+    "threshold_rel": 0.001,
+    "statistic_rel": 0.0001,
+    "correlation_abs": 0.000001,
+    "component_corr_min": 0.999,
+    "icc_abs": 0.005
+  }
+}

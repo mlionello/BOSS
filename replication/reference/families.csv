@@ -1,0 +1,8 @@
+family,k,min_shift,n_null
+ac_loudness,1,80,4871
+ac_spectral,6,144,4743
+ac_rhythmic_res,2,51,4929
+emo_rated,3,152,4727
+emo_predicted,2,164,4703
+emo_rated_res,3,120,4791
+emo_predicted_res,2,136,4759

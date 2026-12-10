@@ -1,0 +1,11 @@
+slider,n_participants,n_songs,icc2_1,icc2_k,icc2_k_ci_low,icc2_k_ci_high
+Meraviglia/Sorpresa,26,16,0.1318,0.6579,0.5437,0.876
+Gioia/Felicità,26,16,0.3145,0.8532,0.822,0.9191
+Dolcezza/Tenerezza,26,16,0.1761,0.7304,0.6864,0.8752
+Malinconia,26,16,0.4121,0.8988,0.8736,0.9553
+Tristezza,26,16,0.4882,0.9236,0.8923,0.9619
+Tranquillità/Quiete,26,16,0.2164,0.7777,0.6693,0.914
+Potenza/Energia,26,16,0.3109,0.8511,0.8069,0.924
+Tensione,26,16,0.2605,0.817,0.7738,0.9098
+Rabbia,26,16,0.0042,0.051,0.0159,0.8148
+Paura,26,16,0.159,0.7055,0.605,0.8773
