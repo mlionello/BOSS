@@ -11,7 +11,7 @@ end
     result.X_obs = X_obs;
     result.maxstat = maxstat;
     result.pval_fwe = (1 + nb_geq) / (nb_draws + 1);
-    % 95, 99 and 99.9 percentile thresholds, as in compute_signflip_test
+    % 95, 99 and 99.9 percentile thresholds
     result.fivecent = X_obs > prctile(maxstat, 95);
     result.cent = X_obs > prctile(maxstat, 99);
     result.mill = X_obs > prctile(maxstat, 99.9);

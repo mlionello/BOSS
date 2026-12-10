@@ -32,21 +32,12 @@ behavFeatDict_avg.mat contains 3 fields (avg, std, contrast)
         timepoints (in seconds) by 10 features (sliders) by 2 channels (identical)
 
 
-## ISMIR and VGGISH extractor
+## ISMIR extractor
 ### ISMIR
 
 ismirExtractor = MirExtractor(audioPath, stimuliOrderFiles);
 [mir_raw, mir_avg, mir_std, mir_std_long, durations] = ismirExtractor.extract_features();
 [mir_pca_coeff{1}, mir_pca{1}, mir_pca_latent{1}, mir_pca_expl{1}] = ismirExtractor.get_pca_between_fields(mir_and_ess, data_global);
-
-###VGGISH
-vggishExtractor = VggishExtractor(audioPath, stimuliOrderFiles);
-[vggish_raw, vggish_avg, vggish_std, vggish_std_long, durations] = vggishExtractor.extract_features();
-featureNames = vggishExtractor.featureNames;
-for k = 1:numel(vggishExtractor.featureNames)
-    field = vggishExtractor.featureNames{k};
-    [vgg_pca_coeff{k}, vgg_pca{k}, vgg_pca_latent{k}, vgg_pca_expl{k}] = vggishExtractor.get_pca_within_fields(vggish_avg.(field), data_global);
-end
 
 
 

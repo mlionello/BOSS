@@ -17,7 +17,7 @@ arguments
     opts.suffix_folder = [];
     opts.suffix_results = [];
     opts.cpus = 4;
-    opts.target_model = "CanonCorr";
+    opts.target_model = "Searchlight_CanonCorr_pca2sphere";
     opts.radius = [1 2 3 4];
     opts.padding = [1 1 2 3];
     opts.pVxIn = 1;

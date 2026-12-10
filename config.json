@@ -2,9 +2,7 @@
   "deriv_path": "boss/data/derivatives",
 
   "toolboxes": [
-    "external/spm12",
-    "external/MultiSolverFolder",
-    "external/MultipleQR"
+    "external/spm12"
   ],
 
   "python_packages": ["numpy", "pandas", "scipy", "statsmodels", "librosa", "essentia"],

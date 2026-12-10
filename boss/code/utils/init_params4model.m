@@ -1,5 +1,5 @@
 function init_model = init_params4model(output_folder, params, masks, opts)
-    global HCP_atlas_path commonmask_path;
+    global commonmask_path;
 
     load(commonmask_path, 'common_mask')
     
@@ -11,9 +11,5 @@ function init_model = init_params4model(output_folder, params, masks, opts)
     init_model.targetRadius = params.radius;
     init_model.targetPadding = params.padding;
     init_model.targetPropInVx = params.pVxIn;
-    if matches(params.target_model, "IterateAllAtlas_CanonCorr")
-        init_model.atlas_img = single(niftiread(HCP_atlas_path));
-        init_model.source_label_id = single(masks.roi1_label_id);
-    end
     init_model.changed_features = params.changed_features;
 end
