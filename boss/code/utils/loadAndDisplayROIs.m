@@ -43,7 +43,10 @@ function [roi_id_out, roi_label_out] = extractROIIds(pattern, CORT_LABELS, SUBCO
                 case 'hcp'
                     [roi_id, roi_label] = extractROIIds_interate_atlas(HCP_LABELS, extracted_patterns{j});
             end
-            
+            if isempty(roi_id)
+                error("'%s' matches no label of the '%s' atlas", extracted_patterns{j}, split_pattern{1});
+            end
+
             % Determine if it's L or R case
             if contains(extracted_patterns{j}, 'L_')
                 idx = 1;  % Index for L

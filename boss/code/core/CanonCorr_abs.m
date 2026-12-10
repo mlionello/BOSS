@@ -13,6 +13,5 @@ classdef (Abstract) CanonCorr_abs
     
     methods
         obj = fit(obj, nifti_image_avg)
-        results = predict(obj, input_image)
     end
 end

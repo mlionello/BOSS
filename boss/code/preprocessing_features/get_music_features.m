@@ -17,8 +17,14 @@ function params = get_music_features(params, feature_list, number_features_each_
             continue; end
         cell_data = loaded_data.(loaded_fields{feature2load});
         feat_name = loaded_data.featureNames;
-        all_features = [all_features, cellfun(@(x) x(:,1:number_features_each_model,:), cell_data, 'UniformOutput', false)];
+        all_features = [all_features, cellfun(@(x) x(:,1:min(number_features_each_model, size(x,2)),:), cell_data, 'UniformOutput', false)];
         feature_names = [feature_names, feat_name];
+    end
+
+    % a family without its soundFeat file would be dropped silently
+    unmatched = setdiff(string(feature_list), string(feature_names));
+    if ~isempty(unmatched)
+        error("no soundFeat file for: %s", strjoin(unmatched, ", "));
     end
 
     %all_features = cellfun(@(x) x(1:91,:,:), all_features, 'UniformOutput', false);
@@ -32,14 +38,7 @@ function params = get_music_features(params, feature_list, number_features_each_
     musicRegr_init_conv = convolveMusicRegressors(all_features, spm_hrf(TR));
     musicRegr_init_conv = perform_zsccore(musicRegr_init_conv);
     %musicRegrPCA_conv = perform_zsccore(musicRegrPCA_conv);
-    
-    % when new features are inserted, add them in constraints feature_set cell
-    % array!!!
-    % when new features are inserted, add them in constraints feature_set cell
-    % array!!!
-    
-    % assert(all(cellfun(@exist, feature_set)), 'features list and variables do not match: missing corrisponding variable')
-    
+
     %params.musicRegrPCA_conv = musicRegrPCA_conv;
     slices = 5030;
 

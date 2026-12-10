@@ -1,17 +1,25 @@
+function [availableCenters, nb_removed] = update_availableCenters(availableCenters, centerIndex, template)
+    if isempty(template.dx_p)
+        nb_removed = 0;
+        return
+    end
 
-function availableCenters = update_availableCenters(availableCenters, centerIndex, template)
-% extract the correct indices in the roi from the template
-roiIndices = centerIndex + template.indices;
+    X = template.X; Y = template.Y; Z = template.Z;
 
-[centerCoord(1), centerCoord(2), centerCoord(3)] = ind2sub(template.size, centerIndex);
-[roiCoord(1, :), roiCoord(2, :), roiCoord(3, :)] = ind2sub(template.size, roiIndices);
-nonRoiCoord = sqrt(sum((roiCoord-centerCoord').^2, 1))>=template.padding;
+    idx0 = centerIndex - 1;
+    cx = mod(idx0, X) + 1;
+    cy = mod(floor(idx0 / X), Y) + 1;
+    cz = floor(idx0 / (X*Y)) + 1;
 
-% remove the voxels not within the roi
-roiCoord(:, nonRoiCoord) = [];
+    x = cx + double(template.dx_p);
+    y = cy + double(template.dy_p);
+    z = cz + double(template.dz_p);
 
-% get back the indices from the coordinates
-rmIndices = sub2ind(template.size, roiCoord(1,:), roiCoord(2,:), roiCoord(3,:));
+    ok = (x >= 1 & x <= X & y >= 1 & y <= Y & z >= 1 & z <= Z);
+    x = x(ok); y = y(ok); z = z(ok);
 
-availableCenters(rmIndices) = 0;
+    rmIndices = x + (y-1)*X + (z-1)*X*Y;
+    % searchlight keeps a running count of the available centers
+    nb_removed = nnz(availableCenters(rmIndices));
+    availableCenters(rmIndices) = 0;
 end

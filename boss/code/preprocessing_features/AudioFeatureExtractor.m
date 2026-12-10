@@ -123,7 +123,7 @@ classdef AudioFeatureExtractor
             end
         end
         
-        function [coeffCh, scoreCh, latentCh, explainedCh] = get_pca(data, global_onsets, opts)
+        function [coeffCh, scoreCh, latentCh, explainedCh, concatData] = get_pca(data, global_onsets, opts)
             arguments
                 data cell;
                 global_onsets;
@@ -156,7 +156,11 @@ classdef AudioFeatureExtractor
 
             for c = 1 : nbChannels
                 Xconcat = concatData(:, :, c);
-                [coeff, scoreConcat, latent, ~, explained] = pca(Xconcat(:, ~(sum(isnan(Xconcat), 1) > 0.7 * size(Xconcat, 1))));
+                keepcols = ~(sum(isnan(Xconcat), 1) > 0.7 * size(Xconcat, 1));
+                mu = mean(Xconcat(:, keepcols), 1);
+                sigma = std(Xconcat(:, keepcols), 0, 1);
+                Xz = (Xconcat(:, keepcols) - mu) ./ sigma;
+                [coeff, scoreConcat, latent, ~, explained] = pca(Xz);
                 if isempty(explainedCh)
                     explainedCh = explained;
                     scoreCh = scoreConcat;
@@ -170,34 +174,50 @@ classdef AudioFeatureExtractor
                 end
                 if opts.compute_individual
                     for j = 1:numel(data)
-                        X = data{j}(:, :, c);
+                        X = (data{j}(:, keepcols, c) - mu) ./ sigma;
                         coeffSong{j}(:, :, c) = X * coeff;
                     end
                 end
             end
         end
-        
-        function [coeffCh, scoreCh, latentCh, explainedCh] = get_pca_between_fields(data, global_onsets, opts)
+
+        function [coeffCh, scoreCh, latentCh, explainedCh, outfields, concatData] = get_pca_between_fields(data, global_onsets,opts)
             arguments
                 data struct;
                 global_onsets;
                 opts.compute_individual = 0;
             end
+            outfields = [];
             fields = fieldnames(data);
             egCell = data.(fields{1});
             for i = 1:numel(egCell)
                 temp = cell(1, numel(fields));
                 for j = 1:numel(fields)
                     row = data.(fields{j}){i};
-                    row = row(:, 1: min(16,size(row, 2)), :);
-                    if size(row, 3) == 1
-                        row = repmat(row, 1, 1, 2);
+                    if contains(fields{j},'fluctuationmir')
+                        keeprows = [17,25,102];
+                    else
+                        keeprows = 1;
+                    end
+                    row = row(:, keeprows, :);
+                    if size(row, 3) > 1
+                        row = row(:,:,1);
                     end
                     temp{j} = row;
+                    if i ==1
+                        base = string(fields{j});
+                        if numel(keeprows) == 1
+                            outfields = [outfields, base];
+                        else
+                            outfields = [outfields, base + "_" + string(keeprows)];
+                        end
+
+                    end
                 end
                 concatenatedResults{i, 1} = cat(2, temp{:, :, 1});
             end
-            [coeffCh, scoreCh, latentCh, explainedCh] = AudioFeatureExtractor.get_pca(concatenatedResults, global_onsets, 'compute_individual', opts.compute_individual);
+            [coeffCh, scoreCh, latentCh, explainedCh, concatData] = AudioFeatureExtractor.get_pca(concatenatedResults, global_onsets, 'compute_individual', opts.compute_individual);
         end
     end
+
 end

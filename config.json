@@ -1,0 +1,24 @@
+{
+  "deriv_path": "boss/data/derivatives",
+
+  "toolboxes": [
+    "external/spm12",
+    "external/MultiSolverFolder",
+    "external/MultipleQR"
+  ],
+
+  "python_packages": ["numpy", "pandas", "scipy", "statsmodels", "librosa", "essentia"],
+
+  "not_in_repo": {
+    "boss/data/derivatives": "preprocessed fMRI, one folder per subject, files matching file_pattern in boss/constants.m (deriv_path above)",
+    "boss/data/atlas": "atlas volumes and label files named in boss/constants.m (Harvard-Oxford cortical and subcortical, Glasser HCP)",
+    "boss/data/stimuli/audio": "the excerpts, one .wav each (Essentia_extractor.py, extract_and_save_features.m)",
+    "boss/data/stimuli/1D": "<subject>_run-all_stims_times.01.1D of the dataset (seed_locking.m)",
+    "boss/data/stimuli/start_end.csv": "start and end of each excerpt (build_data_global.m)",
+    "boss/data/dataset_info": "*_tasks_order.1D and *_stim_onset_times.1D of one subject (extract_and_save_features.m, Essentia_extractor.py)",
+    "boss/data/web": "behavioural study: responses/, slider_labels_ita.csv, audio_paths.csv (behaviouralFeatureExtraction.py)",
+    "boss/code/preprocessing_features/model": "audioset-vggish-3.pb, Essentia VGGish embedding model (mir_tool.py)",
+    "boss/code/preprocessing_features/weights": "Essentia emotion models, deam, emomusic, mood_happy, mood_sad, mood_aggressive and danceability, audioset-vggish .pb (mir_tool.py)",
+    "MIRtoolbox": "matlab toolbox for MirExtractor.m, put it on the matlab path"
+  }
+}

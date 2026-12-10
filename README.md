@@ -51,7 +51,8 @@ It supports:
 
 - MATLAB (object-oriented features and standard toolboxes)
 - fMRI data with derivatives organized in a directory referenced in:
-  - `boss/constants.m`
+  - `config.json`
+- SPM12, MultiSolverFolder and MultipleQR (folders listed in `config.json`)
 - Optional/external (for full feature pipelines):
   - **MIR Toolbox** (low/mid-level acoustic features)
   - **Essentia** (spectral/timbral/musicological descriptors)

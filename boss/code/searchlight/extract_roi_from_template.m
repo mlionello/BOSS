@@ -1,4 +1,5 @@
 function [roiOut, keepIndices] = extract_roi_from_template(sourceRegion2D, centerIndex, template)
+if ~isfield(template, 'X')
     % extract the correct indices in the roi from the template
     roiIndices = centerIndex + template.indices;
 
@@ -24,5 +25,31 @@ function [roiOut, keepIndices] = extract_roi_from_template(sourceRegion2D, cente
         % Remove the indices for those voxels outside the mask region
         roiOut(abs(roiOut(:,1))<1e-6, :) = [];
         roiOut = roiOut';
+    end
+else
+    X = template.X; Y = template.Y; Z = template.Z;
+
+    % linear index to x,y,z (ind2sub is slow here)
+    idx0 = centerIndex - 1;
+    cx = mod(idx0, X) + 1;
+    cy = mod(floor(idx0 / X), Y) + 1;
+    cz = floor(idx0 / (X*Y)) + 1;
+
+    x = cx + double(template.dx_r);
+    y = cy + double(template.dy_r);
+    z = cz + double(template.dz_r);
+
+    % remove the voxels outside the volume
+    ok = (x >= 1 & x <= X & y >= 1 & y <= Y & z >= 1 & z <= Z);
+    x = x(ok); y = y(ok); z = z(ok);
+
+    keepIndices = x + (y-1)*X + (z-1)*X*Y;
+    if numel(sourceRegion2D)==1 && isnan(sourceRegion2D)
+        roiOut = nan;
+    else
+        roiOut = sourceRegion2D(keepIndices, :);
+        % remove the voxels outside the mask region
+        roiOut(abs(roiOut(:,1)) < 1e-6, :) = [];
+        roiOut = roiOut.';
     end
 end
