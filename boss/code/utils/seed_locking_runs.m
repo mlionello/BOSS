@@ -40,24 +40,31 @@ end
         G = permute(s2, [2 3 1]) - reshape(s1.', k, 1, T) .* reshape(s1.', 1, k, T) / n;
         Syy = Y(idx, :)' * Y(idx, :);
         Wy = inv_sqrt(Syy);
-        [Vg, Dg] = pageeig((G + pagetranspose(G)) / 2);
-        d = reshape(Dg(repmat(logical(eye(k)), 1, 1, T)), 1, k, T);
-        Wf = pagemtimes(Vg ./ sqrt(max(d, eps * max(d, [], 2))), 'none', Vg, 'transpose');
-        K = pagemtimes(Wy, pagemtimes(A, Wf));
-        V_run(:, r) = reshape(sum(K .^ 2, [1 2]), T, 1);
-        [U, ~, Vk] = pagesvd(K, 'econ');
-        runs{r} = struct('A', A, 'G', G, 'Syy', Syy, 'w', pagemtimes(Wy, U(:, 1, :)), 'c', pagemtimes(Wf, Vk(:, 1, :)));
+        % at each lag: Pillai trace of the whitened cross products and their first canonical pair
+        w = zeros(m, T);
+        c = zeros(k, T);
+        for t = 1:T
+            Wf = inv_sqrt(G(:, :, t));
+            K = Wy * A(:, :, t) * Wf;
+            V_run(t, r) = sum(K(:) .^ 2);
+            [U, ~, Vk] = svd(K, 'econ');
+            w(:, t) = Wy * U(:, 1);
+            c(:, t) = Wf * Vk(:, 1);
+        end
+        runs{r} = struct('A', A, 'G', G, 'Syy', Syy, 'w', w, 'c', c);
     end
     % fitted in run r, applied in run q
     rho_pair = nan(T, nb_runs, nb_runs);
     for r = 1:nb_runs
-        w = runs{r}.w;
-        c = runs{r}.c;
         for q = setdiff(1:nb_runs, r)
-            num = pagemtimes(pagemtimes(w, 'transpose', runs{q}.A, 'none'), c);
-            vy = pagemtimes(pagemtimes(w, 'transpose', runs{q}.Syy, 'none'), w);
-            vf = pagemtimes(pagemtimes(c, 'transpose', runs{q}.G, 'none'), c);
-            rho_pair(:, r, q) = reshape(num ./ sqrt(vy .* vf), T, 1);
+            for t = 1:T
+                w = runs{r}.w(:, t);
+                c = runs{r}.c(:, t);
+                num = w' * runs{q}.A(:, :, t) * c;
+                vy = w' * runs{q}.Syy * w;
+                vf = c' * runs{q}.G(:, :, t) * c;
+                rho_pair(t, r, q) = num / sqrt(vy * vf);
+            end
         end
     end
     rho_x = mean(reshape(rho_pair(:, ~eye(nb_runs)), T, []), 2);
