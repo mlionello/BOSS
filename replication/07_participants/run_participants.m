@@ -93,6 +93,11 @@ function status = run_participants()
         end
         mine = readtable(mine_file, 'TextType', 'string');
         pub = readtable(fullfile(ref, pub_file), 'TextType', 'string');
+        % the published Holm columns adjust over the 14 maps of the published folder, here over the maps tested
+        names = string(pub.Properties.VariableNames);
+        for col = names(startsWith(names, "p_") & endsWith(names, "_holm") & ismember(erase(names, "_holm"), names))
+            pub.(col) = holm_adjust(pub.(erase(col, "_holm")));
+        end
         bad = repl_compare_tables(mine, pub, keys, 'skip', skip);
         chk.holds(name + " equal to the published rows", isempty(bad), "differs in " + strjoin(bad, ", "));
     end
@@ -105,4 +110,13 @@ function status = run_participants()
         chk.skip("design check", "inputs.stim_timing not available");
     end
     status = chk.finish();
+end
+
+function q = holm_adjust(p)
+% Holm's step-down adjusted p-values
+    m = numel(p);
+    [ps, order] = sort(p(:));
+    adj = min(1, cummax((m - (1:m)' + 1) .* ps));
+    q = nan(m, 1);
+    q(order) = adj;
 end
