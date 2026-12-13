@@ -11,8 +11,14 @@ function status = run_participants()
     chk = repl_checks("07_participants", out_dir);
     global commonmask_path;
 
-    repl_stage_env(cfg, ws, "seeds");
-    repl_stage_env(cfg, ws, "qc");
+    asked_seeds = repl_stage_env(cfg, ws, "seeds");
+    asked_qc = repl_stage_env(cfg, ws, "qc");
+    % seed time series copied from the reference by an earlier run are extracted again from the images; the quality
+    % control is the one of 04_voxel_exclusion
+    repl_staged(ws, "drop", "voxel_qc/seeds", cfg, asked_seeds || asked_qc);
+    if repl_staged(ws, "has", "voxel_qc") && ~asked_qc
+        chk.info("voxel quality control", "copied from the reference by an earlier run, 04_voxel_exclusion computes it from the images");
+    end
     folder = repl_results_folder(cfg, ws);
     fprintf("results folder %s\n", folder);
     repl_common_mask(ws, folder, "COMMON_MASK.mat");

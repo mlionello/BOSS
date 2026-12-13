@@ -100,6 +100,15 @@ Each stage can use results stored elsewhere, which are only read:
 `COMMON_MASK.mat` and `nifti_info.mat` are taken from the folder next to a reference results folder when the working copy
 has none (`data/results/<folder>` -> `data/`). Several settings can be combined, e.g.
 `REPL_SOURCE=reference REPL_STAGE=seeds,qc bash 07_participants/run.sh` runs the participant stage on the stored results.
+
+What is copied this way (the common mask, `nifti_info.mat`, `voxel_qc/` and its `seeds/`) is listed in
+`workspace/<mode>/boss/data/staged_from_reference.txt`. A stage run on the working copy's own results (no `REPL_SOURCE`,
+no `REPL_RESULTS`) deletes the listed copy that it would otherwise build, unless its `REPL_STAGE` asks for it again: 02
+the common mask, 04 the voxel quality control, 07 the seed time series. A plain `run_all.sh` after a run on the reference
+therefore computes them from the images. Copies made before the list existed are not on it: delete `COMMON_MASK.mat`,
+`nifti_info.mat` and `voxel_qc/` in `workspace/<mode>/boss/data` by hand. A results folder staged by `REPL_STAGE=setup`
+is not replaced; delete it to build the masks and the regressors again.
+
 To redo only the group tests of 03, copy the reference's `wscv/temporal_null_firstlevel` into the working results folder
 before the stage (the first level skips what is on disk); this path is not exercised by the scripts.
 

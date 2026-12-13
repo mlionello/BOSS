@@ -16,7 +16,10 @@ function status = run_setup()
             strjoin(string(feature_list(~present)), ", "), ws.features_dir);
     end
 
-    repl_stage_env(cfg, ws, "setup");
+    asked = repl_stage_env(cfg, ws, "setup");
+    % a common mask copied from the reference by an earlier run is built again from the images
+    repl_staged(ws, "drop", "COMMON_MASK.mat", cfg, asked);
+    repl_staged(ws, "drop", "nifti_info.mat", cfg, asked);
     folder = repl_results_folder(cfg, ws, "workspace", false);
     if folder == ""
         folder = string(main(cfg.roi1_pattern, "allbrain", 'target_model', char(cfg.model_class), 'cpus', cfg.cpus, ...

@@ -10,8 +10,9 @@ function status = run_voxel_exclusion()
     chk = repl_checks("04_voxel_exclusion", out_dir);
     global commonmask_path;
 
-    repl_stage_env(cfg, ws, "qc");
-    staged = ismember("qc", strtrim(split(string(getenv('REPL_STAGE')), ",")));
+    staged = repl_stage_env(cfg, ws, "qc");
+    % a quality control copied from the reference by an earlier run is computed again from the images
+    repl_staged(ws, "drop", "voxel_qc", cfg, staged);
     folder = repl_results_folder(cfg, ws);
     fprintf("results folder %s\n", folder);
     repl_common_mask(ws, folder);

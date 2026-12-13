@@ -4,7 +4,8 @@ function repl_stage(cfg, ws, what)
 %   setup     params.mat, masks.mat and the common mask of the reference results folder, as a results folder
 %   qc        the voxel quality control metrics of reference.voxel_qc_dir
 %   seeds     the seed time series (seeds.mat and one file per participant) of reference.seed_series_dir
-% the reference itself is only read
+% the reference itself is only read; setup (the common mask), qc and seeds are noted in repl_staged, so that a step run
+% on its own results computes them instead of using the copy
     global feature_list;
     switch what
         case "features"
@@ -34,6 +35,7 @@ function repl_stage(cfg, ws, what)
             for file = ["COMMON_MASK.mat", "nifti_info.mat"]
                 if isfile(fullfile(ref_data, file))
                     copyfile(fullfile(ref_data, file), fullfile(ws.data_dir, file));
+                    repl_staged(ws, "mark", file);
                 end
             end
             fprintf("staged %s as %s\n", ref, dst);
@@ -41,11 +43,16 @@ function repl_stage(cfg, ws, what)
         case "qc"
             need_folder(cfg.reference.voxel_qc_dir, "reference.voxel_qc_dir");
             copyfile(cfg.reference.voxel_qc_dir, ws.qc_dir);
+            repl_staged(ws, "mark", "voxel_qc");
+            if isfolder(fullfile(cfg.reference.voxel_qc_dir, 'seeds'))
+                repl_staged(ws, "mark", "voxel_qc/seeds");
+            end
             fprintf("staged voxel quality control from %s\n", cfg.reference.voxel_qc_dir);
 
         case "seeds"
             need_folder(cfg.reference.seed_series_dir, "reference.seed_series_dir");
             copyfile(cfg.reference.seed_series_dir, fullfile(ws.qc_dir, 'seeds'));
+            repl_staged(ws, "mark", "voxel_qc/seeds");
             fprintf("staged seed time series from %s\n", cfg.reference.seed_series_dir);
 
         otherwise

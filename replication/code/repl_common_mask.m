@@ -16,6 +16,7 @@ function repl_common_mask(ws, folder, files)
                 file, ws.data_dir, folder);
         end
         copyfile(source, target);
+        repl_staged(ws, "mark", file);
         fprintf("copied %s from %s\n", file, beside);
     end
 end
