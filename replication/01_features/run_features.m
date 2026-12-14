@@ -129,15 +129,14 @@ function check_intermediates(chk, ws, ref_dir, cfg)
     if isfile(ref_global)
         mine = load(fullfile(ws.data_dir, 'stimuli', 'data_global.mat'));
         ref = load(ref_global);
-        % the reference file has more columns than the start and end of each excerpt that the pipeline reads, and it
-        % adds the end of excerpt 16 (2515.21 s) to run 2, the pipeline the 2515 volumes of run 1; the concatenated
-        % features above, which the families use, agree, so run 1 must be equal and run 2 equal up to its offset
+        % the reference file has more columns than the start and end of each excerpt that the pipeline reads; its
+        % end of excerpt 16 differs (the concatenated features above, which the families use, agree), so it is reported
         own = mine.data_global;
         stored = ref.data_global(:, 1:2);
-        chk.close("data_global run 1 (start, end)", own(1:16, :), stored(1:16, :), 'abs', 1e-9);
-        offset = stored(17:32, :) - own(17:32, :);
-        chk.close("data_global run 2 (start, end), up to its offset", offset, repmat(offset(1), 16, 2), 'abs', 1e-9);
-        chk.info("data_global: offset of run 2 in the reference minus here (s)", offset(1));
+        same = true(32, 2);
+        same(16, 2) = false;
+        chk.close("data_global (start, end), except the end of excerpt 16", own(same), stored(same), 'abs', 1e-9);
+        chk.info("data_global: end of excerpt 16 here minus in the reference (s)", own(16, 2) - stored(16, 2));
     end
 end
 
