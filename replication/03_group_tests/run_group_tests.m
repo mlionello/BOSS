@@ -62,7 +62,7 @@ function status = run_group_tests()
 end
 
 function compare_with_reference(chk, cfg, folder, ref_folder)
-% summaries, per-participant first level and group statistics against the reference folder
+% summaries, per-participant first level, group statistics and maps against the reference folder
     for variant = ["npc", "npcstd"]
         group = "group";
         if variant == "npcstd"
@@ -95,6 +95,8 @@ function compare_with_reference(chk, cfg, folder, ref_folder)
                 'rel', cfg.tol.statistic_rel, 'abs', 1e-3);
             chk.close(tag + "maximum of every null draw vs reference", s_mine.maxstat(:), s_ref.maxstat(:), ...
                 'rel', cfg.tol.statistic_rel, 'abs', 1e-3);
+            repl_compare_maps(chk, cfg, fullfile(folder, "wscv", group, test_dir), ...
+                fullfile(ref_folder, "wscv", group, test_dir), variant + " " + fam);
         end
     end
 

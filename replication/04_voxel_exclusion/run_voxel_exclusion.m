@@ -84,6 +84,11 @@ function status = run_voxel_exclusion()
                         Rc.n_fwe05_masked, 'rel', cfg.tol.count_rel, 'abs', 1);
                 end
             end
+            if ref_folder ~= ""
+                test_dir = sprintf("temporal_null_firstlevel_%s_%s_rad%d_ch_%s", variant, fam, cfg.radius, cfg.channel);
+                repl_compare_maps(chk, cfg, fullfile(out_root, c.folder, test_dir), ...
+                    fullfile(ref_folder, "wscv", group_masked, c.folder, test_dir), variant + " " + fam + " " + c.folder);
+            end
         end
     end
     status = chk.finish();
